@@ -36,6 +36,7 @@ This automation runs each morning at 7:00 AM and:
 - Tested the scheduled trigger, OpenWeather API request, Gemini AI prompt, and manager email output.
 - Verified that weather data flowed from the API through Gemini AI to a formatted Gmail message.
 - Built severe-weather filter logic for temperatures above 91°F and weather descriptions containing “storm” or “rain,” and sent a test alert email.
+- Retested the filter in December 2026 after an earlier recorded test continued on “few clouds,” which does not meet the alert rule. At 56.41°F and “clear sky,” the filter correctly stopped the alert. With the temperature limit temporarily lowered to 50°F, it correctly let the alert through. The limit was then set back to 91°F.
 - Identified future opportunities to add error alerts, API fallback data, monitoring, sales tracking, inventory integration, and multi-location support.
 
 ## Screenshots and Documentation
@@ -45,7 +46,7 @@ This automation runs each morning at 7:00 AM and:
 
 ## Future Improvements
 
-- Retest the severe-weather filter. The recorded test continued on “few clouds,” which does not meet the alert rule.
+- Test the “storm” and “rain” rules with live data on a day with those conditions.
 - Add error monitoring and alerts when a Zap step or API request fails.
 - Use cached or prior-day weather data as a fallback if the API is unavailable.
 - Log weather data, AI recommendations, and sales results to measure performance over time.
